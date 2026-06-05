@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Business Ledger Architecture</title>
+  <style>
+    :root {
+      --bg: #f7f4ec;
+      --ink: #1f2a2e;
+      --muted: #61706d;
+      --line: #d7cec0;
+      --panel: #fffaf0;
+      --panel-2: #f0eadf;
+      --accent: #0e7c66;
+      --accent-2: #af5f2b;
+      --deep: #173b43;
+      --shadow: 0 20px 60px rgba(38, 46, 43, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-serif, Georgia, 'Times New Roman', 'Noto Serif TC', serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(23,59,67,.05) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(23,59,67,.05) 1px, transparent 1px),
+        var(--bg);
+      background-size: 36px 36px;
+    }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 72px 0 38px; }
+    .eyebrow { color: var(--accent-2); font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 900px; margin: 14px 0 18px; font-size: clamp(44px, 7vw, 92px); line-height: .92; letter-spacing: -0.04em; }
+    .lede { max-width: 800px; color: var(--muted); font-size: clamp(18px, 2.2vw, 24px); line-height: 1.45; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    a.button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--deep); color: var(--panel); background: var(--deep); text-decoration: none; font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    a.button.secondary { color: var(--deep); background: transparent; }
+    .diagram-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 34px 0 42px; }
+    .diagram-card { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 20px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: inherit; transition: transform .16s ease, border-color .16s ease; }
+    .diagram-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .number { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent-2); }
+    .diagram-card h2 { margin: 28px 0 12px; font-size: 27px; line-height: 1.05; letter-spacing: -0.025em; }
+    .diagram-card p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .open { margin-top: 22px; font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+    section { margin: 38px 0; }
+    .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .rule { width: 42px; height: 2px; background: var(--accent); }
+    h2.section-title { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
+    .panel { background: rgba(255,250,240,.78); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    th { background: var(--panel-2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--deep); }
+    td { line-height: 1.5; }
+    .principles { padding: 22px 26px; }
+    .principles ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted); line-height: 1.55; }
+    footer { padding: 42px 0 70px; color: var(--muted); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 900px) { .diagram-grid { grid-template-columns: 1fr; } table { font-size: 13px; } th, td { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="eyebrow">Public architecture share</div>
+    <h1>Agent Business Ledger Architecture</h1>
+    <p class="lede">ERP stays as the customer system of record. Agent Business Ledger owns deterministic business state and policy-aware operations. Orchestral runs AI workflow, bridge sessions, and human-in-the-loop execution.</p>
+    <div class="actions">
+      <a class="button" href="archify/erp-ledger-orchestral-overview.html">Open Overview Diagram</a>
+      <a class="button secondary" href="architecture.md">Read Markdown Source</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="diagram-grid">
+      <a class="diagram-card" href="archify/erp-ledger-orchestral-overview.html">
+        <div><div class="number">01</div><h2>System Overview</h2><p>Customer ERP, Ledger, Orchestral, users, Domain Tools, imports, exports, and audit boundaries.</p></div>
+        <div class="open">Open interactive HTML -></div>
+      </a>
+      <a class="diagram-card" href="archify/order-operations-flow.html">
+        <div><div class="number">02</div><h2>Order Operations Flow</h2><p>Buyer messages become AI-assisted work, then Ledger validates, locks decisions, and produces ERP-ready artifacts.</p></div>
+        <div class="open">Open interactive HTML -></div>
+      </a>
+      <a class="diagram-card" href="archify/master-data-import-flow.html">
+        <div><div class="number">03</div><h2>Master Data Import</h2><p>ERP source data becomes canonical NDJSON, import batches, business versions, and audit evidence.</p></div>
+        <div class="open">Open interactive HTML -></div>
+      </a>
+    </div>
+
+    <section>
+      <div class="section-head"><span class="rule"></span><h2 class="section-title">Responsibility Boundaries</h2></div>
+      <div class="panel"><table><thead><tr><th>區塊</th><th>責任</th><th>不負責</th></tr></thead><tbody><tr><td>Customer ERP</td><td>既有 ERP 操作、主資料輸出、Phase 1 訂單檔案匯入目標</td><td>AI parsing、human review queue、agent workflow、Ledger audit</td></tr><tr><td>Miaolin / Customer Import Tool</td><td>讀取客戶 ERP API 或檔案、轉成 Ledger canonical artifact、產生 validation report</td><td>直接寫 Ledger DB、執行 domain business decision</td></tr><tr><td>Agent Business Ledger</td><td>canonical business state、Domain Operations API、policy gate、pricing/mapping/order/export/audit、review inbox</td><td>AI mission planning、外部聊天 runtime、取代所有傳統 ERP 模組</td></tr><tr><td>Orchestral</td><td>mission lifecycle、bridge session、agent execution、human-in-loop workflow、artifact and mission audit</td><td>直接讀寫 Ledger DB、直接做 ERP business mutation、決定 authoritative price/SKU/customer</td></tr><tr><td>Domain Tools</td><td>Agent 可呼叫的安全工具層，將 Orchestral context 轉成 Ledger API call</td><td>繞過 Ledger API、信任 AI 傳入 tenant/actor/policy result</td></tr><tr><td>Ledger Dashboard</td><td>操作員工作台、review、order workspace、import/export batch status、tenant settings</td><td>Orchestral mission dashboard 或 agent runtime</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="rule"></span><h2 class="section-title">Users And Actors</h2></div>
+      <div class="panel"><table><thead><tr><th>使用者 / Actor</th><th>主要入口</th><th>權限來源</th><th>典型動作</th></tr></thead><tbody><tr><td>B2B 買方 / 客戶窗口</td><td>LINE、WhatsApp、email、web</td><td>Domain binding / conversation actor binding</td><td>送訂單、補充缺漏資訊、確認需求</td></tr><tr><td>業務助理 / 訂單操作員</td><td>Ledger Dashboard</td><td>Ledger tenant membership</td><td>修正 SKU、處理缺漏、建立/確認訂單</td></tr><tr><td>主管 / 審核者</td><td>Ledger Dashboard</td><td>Ledger tenant role / approval policy</td><td>批准例外、處理高風險 duplicate 或 price override</td></tr><tr><td>倉儲 / 出貨操作</td><td>Ledger Dashboard 或 ERP</td><td>Ledger role / ERP role</td><td>查看 confirmed/exported order、追蹤出貨風險</td></tr><tr><td>Tenant Admin / Import Manager</td><td>Ledger Dashboard</td><td>Ledger role</td><td>管理 import source、API key、批次核准、設定 tenant policy</td></tr><tr><td>Forward Engineer / Support</td><td>Ledger Dashboard、Orchestral Dashboard</td><td>Audited support role</td><td>協助上線、調整 mapping/template、排查 integration/job</td></tr><tr><td>AI Agent</td><td>Orchestral mission/bridge runtime</td><td>Mission-scoped service actor + Ledger AI Agent identity</td><td>呼叫 Domain Tools、產生草稿與安全建議</td></tr><tr><td>Import User</td><td>Miaolin Import Tool / job</td><td>Ledger Import API key</td><td>上傳 canonical NDJSON artifact</td></tr><tr><td>ERP User</td><td>Customer ERP</td><td>ERP 本身權限</td><td>匯入訂單檔、查 ERP 財務/會計/庫存結果</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <div class="section-head"><span class="rule"></span><h2 class="section-title">Design Principles</h2></div>
+      <div class="panel principles"><ul><li>AI 可以解讀、草擬與建議，但 authoritative customer、SKU、price、stock、confirmation、export decision 必須由 Ledger deterministic services 產生。</li><li>Orchestral 負責 AI 任務如何跑；Ledger 負責業務資料是否可以被讀、被改、被匯出。</li><li>ERP adapter 是邊界，不是核心模型。不要把 Ledger hardcode 成某一種 Digiwin CSV shape。</li><li>Human review 是正常流程的一部分，不是例外補丁。</li><li>每個 import、mapping lock、price lock、review decision、order mutation、export artifact 都要有 audit evidence。</li><li>Tenant、actor、permission、policy、idempotency 不接受 AI payload 或外部 request body 任意覆寫。</li></ul></div>
+    </section>
+  </main>
+
+  <footer class="wrap">Generated from Agent Business Ledger architecture notes. Interactive diagrams use Archify v2.4.</footer>
+</body>
+</html>
